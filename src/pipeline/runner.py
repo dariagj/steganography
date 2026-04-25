@@ -179,7 +179,12 @@ class PipelineRunner:
                         if encryption == "encrypted"
                         else payload_stream_bits
                     )
-                    payload_bytes = self._generate_payload_bytes(plaintext_bits, rng)
+                    # payload_bytes = self._generate_payload_bytes(plaintext_bits, rng)
+
+                    payload_bytes = self._generate_payload_bytes_from_txt(
+                        str(self.config.project_root / "src" / "pipeline" / "payload.txt"),
+                        plaintext_bits,
+                    )
 
                     payload_path = self.paths.payload_path(group_id, payload_level, encryption)
                     iv = _stable_iv(group_id, payload_level)
@@ -716,6 +721,18 @@ class PipelineRunner:
         """Generate deterministic pseudo-random payload bytes for one condition row."""
         n_bytes = payload_bits // 8
         return bytes(rng.getrandbits(8) for _ in range(n_bytes))
+
+    def _generate_payload_bytes_from_txt(self, file_path: str, payload_bits: int) -> bytes:
+        """Read bytes from a text file and fit them to payload size (cut or repeat)."""
+
+        n_bytes = payload_bits // 8
+        with open(file_path, "rb") as f:
+            data = f.read()
+
+        if not data:
+            raise ValueError("Input file is empty")
+
+        return (data * ((n_bytes // len(data)) + 1))[:n_bytes]
 
     def _embed_params_json(self, method: str, payload_level: str) -> str:
         """Return serialized embedding parameters stored in the stego manifest."""
