@@ -33,3 +33,6 @@ cryptography>=44.0.0
 brisque>=0.0.16
 numpy<2.0.0
 opencv-python==4.8.1.78
+
+# DeLong method
+MLstatkit>=0.1
