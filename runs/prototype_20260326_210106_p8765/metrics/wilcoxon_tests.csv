@@ -1,0 +1,13 @@
+comparison,detector,n_pairs,W_stat,p_value,p_corrected,effect_size_r,significant
+plain_vs_aes,chi_square_spatial,60,648.0,0.306694,1.0,-0.158,False
+plain_vs_aes,rs,60,906.5,0.950106,1.0,-0.009,False
+plain_vs_aes,sample_pairs,60,754.0,0.235931,1.0,0.176,False
+real_vs_sdxl,chi_square_spatial,40,217.0,0.008623,0.103472,0.471,False
+real_vs_sdxl,rs,40,65.0,0.0,4e-06,-0.841,True
+real_vs_sdxl,sample_pairs,40,322.0,0.242447,1.0,0.215,False
+real_vs_flux,chi_square_spatial,40,232.0,0.015876,0.190515,0.434,False
+real_vs_flux,rs,40,37.0,0.0,0.0,-0.91,True
+real_vs_flux,sample_pairs,40,399.0,0.889002,1.0,-0.027,False
+sdxl_vs_flux,chi_square_spatial,40,363.0,0.535971,1.0,0.115,False
+sdxl_vs_flux,rs,40,188.0,0.002277,0.027321,-0.541,True
+sdxl_vs_flux,sample_pairs,40,222.0,0.010628,0.127537,-0.459,False
